@@ -12,6 +12,7 @@
   <meta property="og:title" content="Hub Soccer of Denville, Inc.">
   <meta property="og:description" content="Youth soccer in Denville, New Jersey: Munchkin Soccer, travel teams, winter indoor and Challengers.">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,10 @@
             <span class="brand__sub">of Denville, Inc.</span>
           </span>
         </a>
-        <nav class="main-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
           <ul>
             <li><a href="#programs">Programs</a></li>
             <li><a href="#programs">Travel</a></li>

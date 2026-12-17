@@ -1,12 +1,51 @@
 // Hub Soccer of Denville — small enhancements. The page works without this file.
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMobileNav();
   initCountdown();
   initSignupForm();
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 });
+
+/* Mobile menu: the button toggles the nav below 900px. Closes on a link tap,
+   Escape, a tap outside the header, or when the screen widens past the breakpoint. */
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('main-nav');
+  if (!toggle || !nav) return;
+  const header = toggle.closest('.site-header');
+  const desktop = window.matchMedia('(min-width: 901px)');
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (nav.classList.contains('is-open') && !header.contains(event.target)) setOpen(false);
+  });
+
+  desktop.addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+}
 
 /* Spring season countdown.
    Reads data-start on the .season section (e.g. "2027-03-20T09:00", local time).
